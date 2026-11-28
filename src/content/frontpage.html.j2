@@ -58,7 +58,7 @@
       {%- endif -%}
 
       <dt>Based on</dt>
-      <dd>{{ dc.pkg.name }}, {{ dc.pkg.version }} (<span class="package-id"><span class="organization-id">{{ dc.pkg.organizationId }}</span>:<span class="km-id">{{ dc.pkg.kmId }}</span>:<span class="version">{{ dc.pkg.version }}</span></span>)</dd>
+      <dd>{{ dc.km_package.name }}, {{ dc.km_package.version }} (<span class="package-id">{{ dc.km_package.id }}:{{ dc.km_package.version }}</span>)</dd>
 
       {%- if ctx.phaseUuid -%}
       <dt>Project phase</dt>
@@ -106,9 +106,9 @@
         </dd>
       
 
-      {% for version in ctx.project.versions if version.uuid == ctx.project.versionUuid %}
+      {% for version in ctx.questionnaire.versions if version.uuid == ctx.questionnaire.versionUuid %}
       <dt>Version</dt>
-      <dd>{{version.name}} ({{ version.created_at|datetime_format("%d %b %Y") }})</dd>
+      <dd>{{version.name}} ({{ version.createdAt|datetime_format("%d %b %Y") }})</dd>
       {% endfor %}
 
       <dt>Generated on</dt>
